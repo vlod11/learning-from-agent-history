@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+# Run output and personal config never belong in this repo
+harness/
+runs/
+workflows.json
+ledger.json

@@ -1,0 +1,14 @@
+{
+  "name": "learning-from-agent-history",
+  "owner": { "name": "vlod11" },
+  "plugins": [
+    {
+      "name": "learning-from-agent-history",
+      "source": "./",
+      "description": "Audits your Claude Code, Codex or Antigravity setup from local session history and proposes skills, hooks, memory, instruction rules and MCP servers on a review page before changing anything.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": ["agent-skills", "claude-code", "codex", "harness", "hooks", "automation"]
+    }
+  ]
+}
