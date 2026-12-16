@@ -63,6 +63,9 @@ const t = LABELS[lang];
 
 const HTML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const html = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => HTML_ESCAPES[ch]);
+// Prose fields may mark code with backticks, as Markdown does. Escape first, then turn each `pair` into <code>,
+// so the markup can only come from this function and never from the proposal text.
+const prose = (value) => html(value).replace(/`([^`\n]+)`/g, "<code>$1</code>");
 // JSON placed inside a <script> element must not be able to close it or break a line.
 const scriptJson = (value) => JSON.stringify(value).replaceAll("<", "\\u003c").replaceAll("\u2028", "\\u2028").replaceAll("\u2029", "\\u2029");
 
@@ -79,11 +82,11 @@ function levelBar(level) {
 function card(p) {
   const parts = [
     `<div class="lfah-tags"><span class="lfah-tag">${html(p.block)}</span><span class="lfah-tag lfah-change">${t.change[p.change]}</span></div>`,
-    `<h2>${html(p.title)}</h2>`,
+    `<h2>${prose(p.title)}</h2>`,
     levelBar(p.level),
-    `<p>${html(p.why)}</p>`,
-    `<p class="lfah-detail"><b>${t.evidence}:</b> ${html(p.evidence)}</p>`,
-    `<p class="lfah-detail"><b>${t.next}:</b> ${html(p.next)}</p>`,
+    `<p>${prose(p.why)}</p>`,
+    `<p class="lfah-detail"><b>${t.evidence}:</b> ${prose(p.evidence)}</p>`,
+    `<p class="lfah-detail"><b>${t.next}:</b> ${prose(p.next)}</p>`,
   ];
   if (p.files?.length) parts.push(`<p class="lfah-detail"><b>${t.files}:</b> ${p.files.map((file) => `<code>${html(file)}</code>`).join(", ")}</p>`);
   if (p.preview) parts.push(`<details><summary>${t.preview}</summary><pre>${html(p.preview)}</pre></details>`);
@@ -145,6 +148,7 @@ const style = `<style>
 .lfah-step.current { border-top-color: var(--brand); color: var(--text); font-weight: 600; }
 .lfah-step.upcoming { border-top-style: dashed; border-top-color: var(--brand); }
 .lfah-review code, .lfah-review pre { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+.lfah-review :not(pre) > code { font-size: .9em; background: var(--pill); border-radius: 4px; padding: .05rem .3rem; overflow-wrap: anywhere; }
 .lfah-review pre { background: var(--bg); border-radius: 8px; padding: .6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .lfah-choices { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
 .lfah-choices [data-choice="accept"][aria-pressed="true"] { background: var(--go); border-color: var(--go); color: var(--surface); }
@@ -161,7 +165,7 @@ const style = `<style>
 const bar = `<div class="lfah-bar"><span id="lfah-progress" aria-live="polite"></span><button type="button" id="rest-later">${t.restLater}</button><button type="button" id="copy-decisions">${t.copy}</button></div>
 <p id="copy-status" aria-live="polite"></p>
 <div id="decisions-box" hidden><label for="decisions-text">${t.fallback}</label><textarea id="decisions-text" readonly></textarea></div>`;
-const head = `<h1>${t.title}</h1>${facts.length ? `<p class="lfah-meta">${facts.join(" &middot; ")}</p>` : ""}<p>${html(data.summary)}</p>`;
+const head = `<h1>${t.title}</h1>${facts.length ? `<p class="lfah-meta">${facts.join(" &middot; ")}</p>` : ""}<p>${prose(data.summary)}</p>`;
 const body = `<div class="lfah-review">${head}${cardsHtml ? legend + filterBar + cardsHtml + bar : `<p>${t.empty}</p>`}</div>`;
 
 // Runs in the browser: keeps each choice and note in localStorage and builds the JSON the person pastes back.

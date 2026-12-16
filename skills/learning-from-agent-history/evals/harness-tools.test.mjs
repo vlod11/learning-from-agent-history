@@ -123,6 +123,20 @@ test('artifact render supports empty reviews, languages, ledger and safe copy fa
  }finally{rmSync(p,{recursive:true,force:true});}
 });
 
+test('backticks in prose become code, while the text stays escaped',()=>{
+ const p=dir();try{
+  const input=join(p,'in.json'),out=join(p,'out.html'),ledger=join(p,'ledger.json');
+  writeFileSync(input,JSON.stringify({summary:'Run `npm test`',proposals:[{id:'x',title:'Add `CLAUDE.md` rule',block:'claude-md',change:'new',level:1,why:'Uses `<script>` & `a"b`',evidence:'one ` alone',next:'`x`',files:['a.md'],preview:'keep `raw` here'}]}));
+  const r=run('build-review-page.mjs',['--in',input,'--out',out,'--artifact','--ledger',ledger]);assert.equal(r.status,0,r.stderr);
+  const html=readFileSync(out,'utf8');
+  assert.match(html,/<h2>Add <code>CLAUDE\.md<\/code> rule<\/h2>/);
+  assert.match(html,/<p>Run <code>npm test<\/code><\/p>/);
+  assert.match(html,/Uses <code>&lt;script&gt;<\/code> &amp; <code>a&quot;b<\/code>/);
+  assert.match(html,/one ` alone/);
+  assert.match(html,/<pre>keep `raw` here<\/pre>/);
+ }finally{rmSync(p,{recursive:true,force:true});}
+});
+
 test('permission review groups rules without leaking arguments',()=>{
  const p=dir();try{
   const claude=join(p,'settings.json'),codex=join(p,'default.rules');
