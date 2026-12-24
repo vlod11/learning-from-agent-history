@@ -1,0 +1,15 @@
+{
+  "name": "learning-from-agent-history",
+  "description": "One skill that turns repeated work in your agent history into tested tools you accept or refuse.",
+  "owner": { "name": "vlod11" },
+  "plugins": [
+    {
+      "name": "learning-from-agent-history",
+      "source": "./",
+      "description": "Finds the jobs you keep repeating in Claude Code, Codex and Antigravity, turns the ones worth fixing into tested scripts, rules or short skills, and installs only what you accept.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": ["agent-skills", "claude-code", "codex", "antigravity", "session-history", "automation"]
+    }
+  ]
+}

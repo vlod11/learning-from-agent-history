@@ -1,0 +1,9 @@
+{
+  "name": "learning-from-agent-history",
+  "version": "1.0.0",
+  "description": "Finds the jobs you keep repeating in Claude Code, Codex and Antigravity, turns the ones worth fixing into tested scripts, rules or short skills, and installs only what you accept. Every install can be undone and is measured after 30 days.",
+  "author": { "name": "vlod11" },
+  "repository": "https://github.com/vlod11/learning-from-agent-history",
+  "license": "MIT",
+  "keywords": ["agent-skills", "claude-code", "codex", "antigravity", "session-history", "skills", "automation", "claude-md", "agents-md"]
+}

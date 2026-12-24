@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+evals/results/
+# What a run writes is private and never belongs in this repository
+runs/
+journal.jsonl
+cards.json
