@@ -4,6 +4,15 @@ An [Agent Skill](https://agentskills.io) that reads your own Claude Code, Codex 
 
 You decide on a review page. Nothing is installed without your click, every install can be undone to the exact old files, and after 30 days each one is measured: how much of the job has it really taken over?
 
+## What you get
+
+| You keep | You get |
+|---|---|
+| running the same commands, for example to ship a change | one tested script |
+| correcting the agent on the same thing | one rule in `CLAUDE.md` or `AGENTS.md` |
+| walking it through the same steps | a short skill |
+| seeing it look up the same facts | a note where it will read them |
+
 ## How a run goes
 
 | Step | Who does it | What happens |
@@ -17,19 +26,7 @@ You decide on a review page. Nothing is installed without your click, every inst
 | Decide | you | Every idea that passed, on one page: Install, Later, No |
 | Measure | both | After 30 days your agent names the sessions of the job again, and the script counts in how many of them the new thing did the work: keep, fix or remove. What you keep is measured again after 90 days |
 
-It also lists the skills you have not used in 90 days in any agent, grouped by family, and offers to show only their names. Their descriptions otherwise push out those of the skills you do use. Nothing is deleted.
-
-## One real run
-
-The author's own history from December 2026: 414 cards from 30 days, eight jobs that repeat, four ideas accepted.
-
-| | Before | After |
-|---|---|---|
-| Skill descriptions that every Claude Code session starts with | 44,694 characters | **26,874 characters (40% less)**, by listing 32 skills that had not been used in 90 days by name only |
-| Shipping a change to a server | 20 sessions in the month, 902 minutes, 60 of them lost to errors and corrections. The median session ran 22 commands on the server | One script does the deploy. Installed on 23 December, so its share of the job is not known before 22 January |
-| Looking up who uses an app and what they do | 10 sessions, 326 minutes, 46 lost. The median session ran 26 commands on the server | One script prints the answer. Not known before 22 January either |
-
-Why not simply count the commands? Because that mostly shows how busy the month was: one use of the script next to five deploys by hand would look like a success in a quiet month. Other work also runs the same commands. In this history the pattern for the deploy commands matched 37 sessions, and only 16 of them were among the 20 that shipped something. So an idea is judged only inside the sessions of its own job.
+It also lists the skills you have not used in 90 days in any agent, grouped by family, and offers to show only their names. Their descriptions otherwise push out those of the skills you do use. Nothing is deleted. On the author's machine this made the skill descriptions that every Claude Code session starts with 40% shorter.
 
 ## Install
 
